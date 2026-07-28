@@ -1,0 +1,4 @@
+/* App.css - reset any leftover Vite defaults */
+main {
+  min-height: calc(100vh - 60px);
+}

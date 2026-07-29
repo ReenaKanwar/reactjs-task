@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { useAuth } from '../context/AuthContext';
-import { Moon, Sun, Users, Home, CheckSquare, Zap, Activity, UserPlus, LayoutDashboard, ListTodo, LogIn, LogOut } from 'lucide-react';
+import { Moon, Sun, Users, Home, CheckSquare, Activity, LayoutDashboard, Code, MoveRight, LogIn, LogOut } from 'lucide-react';
 import './Navbar.css';
 
 function Navbar() {
@@ -10,13 +10,12 @@ function Navbar() {
 
   const links = [
     { to: '/', label: 'Home', icon: <Home size={16} /> },
-    { to: '/dashboard', label: 'Dashboard', icon: <LayoutDashboard size={16} /> },
-    { to: '/register', label: 'Register', icon: <UserPlus size={16} /> },
+    { to: '/task1', label: 'Task 1', icon: <Code size={16} /> },
     { to: '/users', label: 'Users', icon: <Users size={16} /> },
-    { to: '/customers', label: 'Customers', icon: <Activity size={16} /> },
-    { to: '/task-lists', label: 'Task Lists', icon: <ListTodo size={16} /> },
+    { to: '/customers', label: 'Task 4 Grid', icon: <Activity size={16} /> },
+    { to: '/dragdrop', label: 'Task 5 Board', icon: <MoveRight size={16} /> },
     { to: '/todos', label: 'Todos', icon: <CheckSquare size={16} /> },
-    { to: '/counter', label: 'Counter', icon: <Zap size={16} /> },
+    { to: '/dashboard', label: 'Dashboard', icon: <LayoutDashboard size={16} /> },
   ];
 
   return (

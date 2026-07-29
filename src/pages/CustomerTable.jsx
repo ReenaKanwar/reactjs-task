@@ -1,26 +1,25 @@
 import { useState, useMemo } from 'react';
-import { Search, Check, X, Filter, ArrowUpDown, RefreshCw, Users, CreditCard, ShoppingBag } from 'lucide-react';
+import { Search, Filter, ArrowUpDown, X } from 'lucide-react';
 import './CustomerTable.css';
 
-const SAMPLE_CUSTOMERS = [
+// Static JSON Dataset (No API, stored locally)
+const CUSTOMER_DATA = [
   {
-    id: 'cust-101',
-    name: 'Liam Henderson',
-    email: 'liam.h@example.com',
-    avatar: 'LH',
+    id: 1,
+    name: 'Reena Sharma',
+    avatar: 'RS',
     bgColor: '#3b82f6',
     lastSeen: '2 mins ago',
-    orders: 28,
+    orders: 24,
     totalSpent: 3450.00,
-    latestPurchase: 'Ultra HD Monitor 27"',
+    latestPurchase: 'Wireless Headphones',
     news: true,
-    segments: ['VIP', 'Loyal'],
+    segments: ['Collector', 'Regular'],
   },
   {
-    id: 'cust-102',
-    name: 'Sophia Martinez',
-    email: 'sophia.m@example.com',
-    avatar: 'SM',
+    id: 2,
+    name: 'Priya Verma',
+    avatar: 'PV',
     bgColor: '#ec4899',
     lastSeen: '15 mins ago',
     orders: 14,
@@ -30,36 +29,33 @@ const SAMPLE_CUSTOMERS = [
     segments: ['Regular', 'Reviewer'],
   },
   {
-    id: 'cust-103',
-    name: 'Noah Sterling',
-    email: 'noah.s@example.com',
-    avatar: 'NS',
+    id: 3,
+    name: 'Rohit Singh',
+    avatar: 'RS',
     bgColor: '#10b981',
     lastSeen: '1 hour ago',
     orders: 5,
     totalSpent: 490.00,
     latestPurchase: 'Mechanical RGB Keyboard',
     news: false,
-    segments: ['New'],
+    segments: ['Returns'],
   },
   {
-    id: 'cust-104',
-    name: 'Ava Patel',
-    email: 'ava.p@example.com',
-    avatar: 'AP',
+    id: 4,
+    name: 'Aman Gupta',
+    avatar: 'AG',
     bgColor: '#8b5cf6',
     lastSeen: '3 hours ago',
     orders: 42,
     totalSpent: 5680.00,
-    latestPurchase: 'Wireless Headphones Pro',
+    latestPurchase: 'Ultra HD Monitor 27"',
     news: true,
-    segments: ['VIP', 'Loyal', 'Reviewer'],
+    segments: ['Collector', 'Reviewer'],
   },
   {
-    id: 'cust-105',
-    name: 'Ethan Brooks',
-    email: 'ethan.b@example.com',
-    avatar: 'EB',
+    id: 5,
+    name: 'Neha Yadav',
+    avatar: 'NY',
     bgColor: '#f59e0b',
     lastSeen: 'Yesterday',
     orders: 9,
@@ -69,48 +65,45 @@ const SAMPLE_CUSTOMERS = [
     segments: ['Regular'],
   },
   {
-    id: 'cust-106',
-    name: 'Isabella Vance',
-    email: 'isabella.v@example.com',
-    avatar: 'IV',
+    id: 6,
+    name: 'Vikram Mehta',
+    avatar: 'VM',
     bgColor: '#06b6d4',
     lastSeen: '2 days ago',
     orders: 19,
     totalSpent: 2150.00,
     latestPurchase: 'Smart Watch Series 7',
     news: true,
-    segments: ['Loyal', 'VIP'],
+    segments: ['Collector'],
   },
   {
-    id: 'cust-107',
-    name: 'Jackson Reed',
-    email: 'jackson.r@example.com',
-    avatar: 'JR',
+    id: 7,
+    name: 'Ananya Roy',
+    avatar: 'AR',
     bgColor: '#6366f1',
     lastSeen: '3 days ago',
     orders: 3,
     totalSpent: 299.99,
-    latestPurchase: 'Bluetooth Portable Speaker',
+    latestPurchase: 'Bluetooth Speaker',
     news: true,
-    segments: ['New'],
+    segments: ['Returns'],
   },
   {
-    id: 'cust-108',
-    name: 'Olivia Carter',
-    email: 'olivia.c@example.com',
-    avatar: 'OC',
+    id: 8,
+    name: 'Saurabh Joshi',
+    avatar: 'SJ',
     bgColor: '#14b8a6',
     lastSeen: '5 days ago',
     orders: 31,
     totalSpent: 4120.00,
-    latestPurchase: '4K Web Camera Ultra',
+    latestPurchase: '4K Web Camera',
     news: false,
-    segments: ['VIP', 'Regular'],
+    segments: ['Regular', 'Reviewer'],
   },
 ];
 
 function CustomerTable() {
-  const [customers] = useState(SAMPLE_CUSTOMERS);
+  const [customers] = useState(CUSTOMER_DATA);
   const [selectedIds, setSelectedIds] = useState([]);
   const [search, setSearch] = useState('');
   const [segmentFilter, setSegmentFilter] = useState('All');
@@ -118,7 +111,7 @@ function CustomerTable() {
   const [sortField, setSortField] = useState('name');
   const [sortOrder, setSortOrder] = useState('asc');
 
-  // Real-time Filtering & Sorting
+  // Search, Sort, and Filter logic
   const filteredCustomers = useMemo(() => {
     let list = [...customers];
 
@@ -126,7 +119,6 @@ function CustomerTable() {
       const q = search.toLowerCase().trim();
       list = list.filter(c =>
         c.name.toLowerCase().includes(q) ||
-        c.email.toLowerCase().includes(q) ||
         c.latestPurchase.toLowerCase().includes(q) ||
         c.segments.some(s => s.toLowerCase().includes(q))
       );
@@ -181,48 +173,12 @@ function CustomerTable() {
     }
   };
 
-  const totalRevenue = useMemo(() => {
-    return filteredCustomers.reduce((acc, c) => acc + c.totalSpent, 0);
-  }, [filteredCustomers]);
-
-  const totalOrders = useMemo(() => {
-    return filteredCustomers.reduce((acc, c) => acc + c.orders, 0);
-  }, [filteredCustomers]);
-
   return (
     <div className="customer-page">
       <div className="customer-header">
         <div>
-          <h1>Customer Management</h1>
-          <p>Task 4: Customer Directory & Order Analytics</p>
-        </div>
-        <button className="reset-btn" onClick={() => { setSearch(''); setSegmentFilter('All'); setNewsFilter('All'); setSelectedIds([]); }}>
-          <RefreshCw size={15} /> Reset Filters
-        </button>
-      </div>
-
-      {/* Summary KPI Cards */}
-      <div className="customer-kpis">
-        <div className="kpi-card">
-          <div className="kpi-icon blue"><Users size={22} /></div>
-          <div>
-            <span className="kpi-val">{filteredCustomers.length}</span>
-            <span className="kpi-lbl">Total Customers</span>
-          </div>
-        </div>
-        <div className="kpi-card">
-          <div className="kpi-icon purple"><ShoppingBag size={22} /></div>
-          <div>
-            <span className="kpi-val">{totalOrders}</span>
-            <span className="kpi-lbl">Total Orders</span>
-          </div>
-        </div>
-        <div className="kpi-card">
-          <div className="kpi-icon green"><CreditCard size={22} /></div>
-          <div>
-            <span className="kpi-val">${totalRevenue.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span>
-            <span className="kpi-lbl">Total Revenue</span>
-          </div>
+          <h1>Task 4 - Customers DataGrid</h1>
+          <p>Local Static JSON Dataset with Search, Sort & Filter</p>
         </div>
       </div>
 
@@ -232,7 +188,7 @@ function CustomerTable() {
           <Search size={16} className="search-icon" />
           <input
             type="text"
-            placeholder="Search customer, email, latest purchase..."
+            placeholder="Search by customer name, product, segment..."
             value={search}
             onChange={e => setSearch(e.target.value)}
             className="table-search"
@@ -253,11 +209,10 @@ function CustomerTable() {
               className="filter-dropdown"
             >
               <option value="All">All Segments</option>
-              <option value="VIP">VIP</option>
-              <option value="Loyal">Loyal</option>
               <option value="Regular">Regular</option>
-              <option value="New">New</option>
+              <option value="Collector">Collector</option>
               <option value="Reviewer">Reviewer</option>
+              <option value="Returns">Returns</option>
             </select>
           </div>
 
@@ -268,14 +223,14 @@ function CustomerTable() {
               className="filter-dropdown"
             >
               <option value="All">All News Status</option>
-              <option value="Subscribed">Subscribed</option>
-              <option value="Unsubscribed">Unsubscribed</option>
+              <option value="Subscribed">News Subscribed (✓)</option>
+              <option value="Unsubscribed">News Unsubscribed (✕)</option>
             </select>
           </div>
         </div>
       </div>
 
-      {/* Main Customers Table matching reference screenshot layout */}
+      {/* Main Table Matching Requirements */}
       <div className="table-container">
         <table className="customers-table">
           <thead>
@@ -308,9 +263,7 @@ function CustomerTable() {
             {filteredCustomers.length === 0 ? (
               <tr>
                 <td colSpan="8" className="empty-cell">
-                  <div className="empty-wrapper">
-                    <p>No customers found matching your criteria</p>
-                  </div>
+                  No customer records found matching search or filter criteria.
                 </td>
               </tr>
             ) : (
@@ -330,33 +283,18 @@ function CustomerTable() {
                         <div className="customer-avatar" style={{ backgroundColor: c.bgColor }}>
                           {c.avatar}
                         </div>
-                        <div className="customer-meta">
-                          <span className="customer-name">{c.name}</span>
-                          <span className="customer-email">{c.email}</span>
-                        </div>
+                        <span className="customer-name">{c.name}</span>
                       </div>
                     </td>
-                    <td className="td-lastseen">
-                      <span className="last-seen-text">{c.lastSeen}</span>
-                    </td>
-                    <td className="td-orders">
-                      <span className="orders-badge">{c.orders} orders</span>
-                    </td>
-                    <td className="td-spent">
-                      <span className="spent-amount">${c.totalSpent.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span>
-                    </td>
-                    <td className="td-purchase">
-                      <span className="purchase-item">{c.latestPurchase}</span>
-                    </td>
+                    <td className="td-lastseen">{c.lastSeen}</td>
+                    <td className="td-orders">{c.orders}</td>
+                    <td className="td-spent">${c.totalSpent.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
+                    <td className="td-purchase">{c.latestPurchase}</td>
                     <td className="td-news">
                       {c.news ? (
-                        <span className="news-chip subscribed">
-                          <Check size={12} /> Subscribed
-                        </span>
+                        <span className="news-icon yes" title="Subscribed">✓</span>
                       ) : (
-                        <span className="news-chip unsubscribed">
-                          <X size={12} /> Unsubscribed
-                        </span>
+                        <span className="news-icon no" title="Unsubscribed">✕</span>
                       )}
                     </td>
                     <td className="td-segments">
@@ -377,10 +315,7 @@ function CustomerTable() {
       </div>
 
       <div className="table-footer">
-        <span>Showing {filteredCustomers.length} of {customers.length} customers</span>
-        {selectedIds.length > 0 && (
-          <span className="selected-count">{selectedIds.length} customer(s) selected</span>
-        )}
+        <span>Showing {filteredCustomers.length} of {customers.length} records</span>
       </div>
     </div>
   );

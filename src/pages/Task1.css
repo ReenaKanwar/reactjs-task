@@ -1,0 +1,130 @@
+.task1-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.task1-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: var(--text-color, #0f172a);
+}
+
+.task1-box {
+  background: var(--card-bg, #ffffff);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.task1-box h2 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #2563eb;
+  margin-bottom: 12px;
+}
+
+.records-list {
+  list-style-type: square;
+  padding-left: 20px;
+  color: var(--text-color, #334155);
+}
+
+.records-list li {
+  margin-bottom: 6px;
+}
+
+.task1-btn {
+  padding: 8px 16px;
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.task1-btn:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.task1-btn:disabled {
+  background: #cbd5e1;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+.flex-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.toggle-text {
+  margin-top: 12px;
+  padding: 10px;
+  background: #eff6ff;
+  color: #1e40af;
+  border-radius: 6px;
+}
+
+.task1-input {
+  padding: 8px 12px;
+  border: 1px solid var(--border-color, #cbd5e1);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  outline: none;
+  background: var(--input-bg, #ffffff);
+  color: var(--text-color, #0f172a);
+}
+
+.task1-input:focus {
+  border-color: #2563eb;
+}
+
+.binding-output {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  color: var(--text-color, #0f172a);
+}
+
+.dynamic-items-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.item-card {
+  padding: 8px 14px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #334155;
+}
+
+.sum-inputs-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.plus-sign {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--text-muted, #64748b);
+}
+
+.sum-result {
+  margin-top: 12px;
+  font-size: 1.1rem;
+  color: #16a34a;
+  font-weight: 600;
+}

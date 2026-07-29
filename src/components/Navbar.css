@@ -4,8 +4,8 @@
   gap: 1rem;
   padding: 0 1.5rem;
   height: 60px;
-  background: var(--nav-bg);
-  border-bottom: 1px solid var(--border);
+  background: var(--nav-bg, #ffffff);
+  border-bottom: 1px solid var(--border, #e2e8f0);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -18,7 +18,7 @@
   gap: 0.5rem;
   font-weight: 700;
   font-size: 1.1rem;
-  color: var(--primary);
+  color: var(--primary, #2563eb);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -28,7 +28,7 @@
 }
 
 .brand-text {
-  color: var(--text);
+  color: var(--text, #0f172a);
 }
 
 .nav-links {
@@ -39,6 +39,7 @@
   gap: 0.25rem;
   flex: 1;
   justify-content: center;
+  flex-wrap: wrap;
 }
 
 .nav-link {
@@ -47,7 +48,7 @@
   gap: 0.35rem;
   padding: 0.45rem 0.8rem;
   border-radius: 8px;
-  color: var(--text-muted);
+  color: var(--text-muted, #64748b);
   text-decoration: none;
   font-size: 0.875rem;
   font-weight: 500;
@@ -55,23 +56,61 @@
 }
 
 .nav-link:hover {
-  background: var(--hover-bg);
-  color: var(--text);
+  background: var(--hover-bg, #f1f5f9);
+  color: var(--text, #0f172a);
 }
 
 .nav-link.active {
-  background: var(--primary-light);
-  color: var(--primary);
+  background: var(--primary-light, #eff6ff);
+  color: var(--primary, #2563eb);
   font-weight: 600;
 }
 
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-auth-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0.45rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.nav-auth-btn.login {
+  background: var(--primary-light, #eff6ff);
+  color: var(--primary, #2563eb);
+}
+
+.nav-auth-btn.login:hover {
+  background: #dbeafe;
+}
+
+.nav-auth-btn.logout {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.nav-auth-btn.logout:hover {
+  background: #fca5a5;
+}
+
 .theme-btn {
-  background: var(--hover-bg);
-  border: 1px solid var(--border);
+  background: var(--hover-bg, #f1f5f9);
+  border: 1px solid var(--border, #cbd5e1);
   border-radius: 8px;
   padding: 0.45rem;
   cursor: pointer;
-  color: var(--text);
+  color: var(--text, #0f172a);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -79,11 +118,11 @@
 }
 
 .theme-btn:hover {
-  background: var(--primary-light);
-  color: var(--primary);
+  background: var(--primary-light, #eff6ff);
+  color: var(--primary, #2563eb);
 }
 
-@media (max-width: 700px) {
+@media (max-width: 820px) {
   .brand-text { display: none; }
   .nav-link span { display: none; }
   .nav-link { padding: 0.5rem; }

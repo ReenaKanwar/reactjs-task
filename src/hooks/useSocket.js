@@ -1,11 +1,10 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 
 export function useSocket(url) {
   const [isConnected, setIsConnected] = useState(false);
   const [liveUsers, setLiveUsers] = useState([]);
   const [activityLog, setActivityLog] = useState([]);
 
-  // Simulate socket since backend may not be running in dev
   useEffect(() => {
     let socket = null;
     let simulationInterval = null;

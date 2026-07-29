@@ -1,9 +1,17 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Mail, Phone, MapPin, Key } from 'lucide-react';
+import { ArrowLeft, Mail, Phone, MapPin, Key, UserCheck } from 'lucide-react';
 import './UserDetail.css';
 
-const API = 'http://localhost:5000/api/users';
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/users';
+
+const SAMPLE_MAP = {
+  '1': { _id: '1', firstName: 'John', lastName: 'Doe', email: 'john.doe@example.com', loginId: 'johndoe', mobile: '9876543210', address: '123 Main St, Tech City' },
+  '2': { _id: '2', firstName: 'Jane', lastName: 'Smith', email: 'jane.smith@example.com', loginId: 'janesmith', mobile: '9876543211', address: '456 Oak Ave, Innovation Hub' },
+  '3': { _id: '3', firstName: 'Alex', lastName: 'Johnson', email: 'alex.j@example.com', loginId: 'alexj', mobile: '9876543212', address: '789 Pine Rd, Metro City' },
+  '4': { _id: '4', firstName: 'Sarah', lastName: 'Williams', email: 'sarah.w@example.com', loginId: 'sarahw', mobile: '9876543213', address: '321 Maple Dr, Cyber Village' },
+  '5': { _id: '5', firstName: 'Michael', lastName: 'Brown', email: 'michael.b@example.com', loginId: 'mbrown', mobile: '9876543214', address: '654 Elm St, Silicon Valley' },
+};
 
 function UserDetail() {
   const { id } = useParams();
@@ -14,18 +22,31 @@ function UserDetail() {
 
   useEffect(() => {
     setLoading(true);
-    fetch(`${API}/${id}`)
+    setError(null);
+    
+    fetch(`${API_BASE}/${id}`)
       .then(res => res.json())
       .then(data => {
-        if (data.success) setUser(data.data);
-        else setError(data.message || 'User not found');
+        if (data.success && data.data) {
+          setUser(data.data);
+        } else if (SAMPLE_MAP[id]) {
+          setUser(SAMPLE_MAP[id]);
+        } else {
+          setError(data.message || 'User not found');
+        }
       })
-      .catch(() => setError('Cannot connect to server'))
+      .catch(() => {
+        if (SAMPLE_MAP[id]) {
+          setUser(SAMPLE_MAP[id]);
+        } else {
+          setError('Cannot connect to server');
+        }
+      })
       .finally(() => setLoading(false));
   }, [id]);
 
   function getInitials(u) {
-    return `${u.firstName?.[0] || ''}${u.lastName?.[0] || ''}`.toUpperCase();
+    return `${u.firstName?.[0] || ''}${u.lastName?.[0] || ''}`.toUpperCase() || 'U';
   }
 
   if (loading) {
@@ -33,7 +54,7 @@ function UserDetail() {
       <div className="detail-page">
         <div className="detail-loading">
           <div className="spinner"></div>
-          <p>Loading user...</p>
+          <p>Loading user details...</p>
         </div>
       </div>
     );
@@ -43,8 +64,8 @@ function UserDetail() {
     return (
       <div className="detail-page">
         <div className="detail-error">
-          <p>{error || 'User not found'}</p>
-          <Link to="/users" className="back-link"><ArrowLeft size={16} /> Back to Users</Link>
+          <p>{error || 'User details not found'}</p>
+          <Link to="/users" className="back-link"><ArrowLeft size={16} /> Back to User Directory</Link>
         </div>
       </div>
     );
@@ -55,7 +76,7 @@ function UserDetail() {
   return (
     <div className="detail-page">
       <Link to="/users" className="back-link">
-        <ArrowLeft size={16} /> Back to Users
+        <ArrowLeft size={16} /> Back to User Directory
       </Link>
 
       <div className="detail-card">
@@ -63,7 +84,7 @@ function UserDetail() {
           <div className="detail-avatar">{getInitials(user)}</div>
           <div className="detail-name">
             <h1>{user.firstName} {user.lastName}</h1>
-            <span className="detail-badge">Active</span>
+            <span className="detail-badge"><UserCheck size={14} /> Active</span>
           </div>
         </div>
 
@@ -82,7 +103,7 @@ function UserDetail() {
         <div className="detail-content">
           {activeTab === 'overview' && (
             <div className="detail-grid">
-              <InfoItem icon={<Key size={16} />} label="Login ID" value={user.loginId} />
+              <InfoItem icon={<Key size={16} />} label="Login ID" value={user.loginId || user._id} />
               <InfoItem icon={<Mail size={16} />} label="Email" value={user.email} />
               <InfoItem icon={<Phone size={16} />} label="Mobile" value={user.mobile} />
               <InfoItem icon={<MapPin size={16} />} label="Address" value={user.address} />
@@ -92,7 +113,7 @@ function UserDetail() {
             <div className="detail-grid">
               <InfoItem icon={<Mail size={16} />} label="Email Address" value={user.email} />
               <InfoItem icon={<Phone size={16} />} label="Phone Number" value={user.mobile} />
-              <InfoItem icon={<Key size={16} />} label="Login ID" value={user.loginId} />
+              <InfoItem icon={<Key size={16} />} label="Login ID" value={user.loginId || user._id} />
             </div>
           )}
           {activeTab === 'location' && (

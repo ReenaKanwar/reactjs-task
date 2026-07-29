@@ -9,9 +9,10 @@ function Navbar() {
   const links = [
     { to: '/', label: 'Home' },
     { to: '/task1', label: 'Task 1' },
-    { to: '/users', label: 'Task 2 & 3' },
-    { to: '/customers', label: 'Task 4' },
-    { to: '/dragdrop', label: 'Task 5' },
+    { to: '/task2', label: 'Task 2' },
+    { to: '/task3', label: 'Task 3' },
+    { to: '/task4', label: 'Task 4' },
+    { to: '/task5', label: 'Task 5' },
   ];
 
   return (

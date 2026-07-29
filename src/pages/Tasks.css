@@ -1,0 +1,32 @@
+.task-container {
+  padding: 20px;
+  font-family: sans-serif;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.task-container h2 {
+  margin-bottom: 20px;
+}
+
+.task-container button {
+  margin-right: 10px;
+  padding: 8px 16px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.task-container input {
+  padding: 8px;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.task-container ul {
+  list-style-type: disc;
+  padding-left: 20px;
+}
+
+.task-container li {
+  margin-bottom: 5px;
+}
